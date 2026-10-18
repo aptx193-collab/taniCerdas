@@ -5,14 +5,15 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LahanController;
 use App\Http\Controllers\MusimTanamController;
 use App\Http\Controllers\BiayaPerawatanController;
+use App\Http\Controllers\CatatanAiController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\PanenController;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('/dashboard', DashboardController::class)->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -24,6 +25,9 @@ Route::middleware('auth')->group(function () {
     ->except('show');
     Route::get('biaya/pilih', [BiayaPerawatanController::class, 'pilih'])->name('biaya.pilih');
     Route::resource('biaya', BiayaPerawatanController::class)->except('show');
+    Route::resource('panen', PanenController::class)->except('show');
+    Route::get('catat', [CatatanAiController::class, 'index'])->name('catat.index');
+
 });
 
 require __DIR__.'/auth.php';

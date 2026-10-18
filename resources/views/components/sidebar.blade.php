@@ -1,22 +1,45 @@
-@php $menu = config('menu'); @endphp
+@php
+    $utama = config('menu.utama');
+    $kelola = config('menu.kelola');
+@endphp
 
 <aside class="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col bg-tua px-6 py-8 text-white lg:flex">
     <a href="{{ route('dashboard') }}" class="font-display text-3xl leading-none">tani<span class="italic text-padi">Cerdas</span></a>
 
-    <a href="#" class="mt-9 flex items-center justify-between rounded-full bg-padi px-5 py-3 font-bold text-tua hover:brightness-105">
-        <span>Catat dengan kalimat</span>
+    <a href="{{ route('catat.index') }}" class="mt-9 flex items-center justify-between rounded-full bg-padi px-5 py-3 font-bold text-tua hover:brightness-105">
+        <span>Catat biaya</span>
         <x-icon name="plus" class="h-5 w-5" />
     </a>
 
-    <nav class="mt-9 flex-1 space-y-1" aria-label="Menu utama">
-        @foreach ($menu as $item)
+    <nav class="mt-9 flex-1 overflow-y-auto" aria-label="Menu utama">
+        @foreach ($utama as $item)
+            @if ($item['route'])
+                @php $aktif = request()->routeIs($item['match']); @endphp
+                <a href="{{ route($item['route']) }}"
+                   class="flex items-center gap-3 py-3 font-semibold {{ $aktif ? 'text-white' : 'text-white/60 hover:text-white' }}">
+                    <x-icon :name="$item['icon']" class="h-5 w-5" />
+                    {{ $item['label'] }}
+                    @if ($aktif)
+                        <span class="ml-auto h-1.5 w-1.5 rounded-full bg-padi"></span>
+                    @endif
+                </a>
+            @else
+                <span class="flex items-center gap-3 py-3 font-semibold text-white/60" aria-disabled="true">
+                    <x-icon :name="$item['icon']" class="h-5 w-5" />
+                    {{ $item['label'] }}
+                    <span class="ml-auto text-xs">segera</span>
+                </span>
+            @endif
+        @endforeach
+
+        <p class="pb-1 pt-7 text-xs font-semibold text-white/60">Usaha tani</p>
+        @foreach ($kelola as $item)
             @php $aktif = request()->routeIs($item['match']); @endphp
-            <a href="{{ $item['route'] ? route($item['route']) : '#' }}"
-               class="flex items-center gap-3 py-3 font-semibold {{ $aktif ? 'text-white' : 'text-white/60 hover:text-white' }}">
-                <x-icon :name="$item['icon']" class="h-5 w-5" />
+            <a href="{{ route($item['route']) }}"
+               class="flex items-center justify-between py-2 text-sm font-semibold {{ $aktif ? 'text-white' : 'text-white/60 hover:text-white' }}">
                 {{ $item['label'] }}
                 @if ($aktif)
-                    <span class="ml-auto h-1.5 w-1.5 rounded-full bg-padi"></span>
+                    <span class="h-1.5 w-1.5 rounded-full bg-padi"></span>
                 @endif
             </a>
         @endforeach

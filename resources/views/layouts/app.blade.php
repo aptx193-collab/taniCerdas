@@ -24,7 +24,11 @@
             @isset($header)
                 <div class="mx-auto max-w-lg px-5 pt-5 md:max-w-3xl lg:max-w-5xl lg:px-10 lg:pt-8">{{ $header }}</div>
             @endisset
-
+            @if (session('info'))
+                <div class="mx-auto max-w-lg px-5 pt-6 md:max-w-3xl lg:max-w-5xl lg:px-12 lg:pt-10">
+                    <div role="status" class="rounded-xl border border-padi bg-white px-4 py-3 text-sm font-semibold text-tua">{{ session('info') }}</div>
+                </div>
+            @endif
             <main class="mx-auto w-full max-w-lg px-5 pb-28 pt-4 md:max-w-3xl lg:max-w-5xl lg:px-10 lg:pb-12 lg:pt-10">
                 {{ $slot }}
             </main>

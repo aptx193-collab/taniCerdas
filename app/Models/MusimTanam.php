@@ -55,4 +55,18 @@ class MusimTanam extends Model
             return $musim;
         });
     }
+    /** Musim pilihan awal: yang masih berjalan, lalu yang paling baru. */
+    public static function aktifUntuk(int $userId): ?self
+    {
+        return static::milik($userId)
+            ->with('lahan')
+            ->orderByRaw("status = 'berjalan' desc")
+            ->latest('tanggal_tanam')
+            ->first();
+    }
+
+    public function panen(): HasMany
+    {
+        return $this->hasMany(Panen::class);
+    }
 }

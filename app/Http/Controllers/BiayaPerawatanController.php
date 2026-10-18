@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\BiayaPerawatanRequest;
+use App\Http\Controllers\Concerns\MemilihMusim;
 use App\Models\BiayaPerawatan;
 use App\Models\MusimTanam;
 use Illuminate\Http\RedirectResponse;
@@ -10,8 +11,10 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
+
 class BiayaPerawatanController extends Controller
 {
+    use MemilihMusim;
     public function index(Request $request): View|RedirectResponse
     {
         $musim = $this->musimDipilih($request);
@@ -113,23 +116,9 @@ class BiayaPerawatanController extends Controller
         return redirect()->route('biaya.index', ['musim' => $idMusim])->with('sukses', 'Biaya dihapus.');
     }
 
-    /** Musim dari ?musim=, atau musim berjalan terbaru bila tidak dipilih. Hanya milik pengguna. */
-    private function musimDipilih(Request $request): ?MusimTanam
-    {
-        $dasar = MusimTanam::milik($request->user()->id)->with('lahan');
-
-        if ($request->filled('musim')) {
-            abort_unless(ctype_digit((string) $request->query('musim')), 404);
-
-            return $dasar->findOrFail($request->query('musim'));
-        }
-
-        return $dasar->orderByRaw("status = 'berjalan' desc")->latest('tanggal_tanam')->first();
-    }
-
     private function belumAdaMusim(): RedirectResponse
     {
-        return redirect()->route('musim-tanam.create')->with('sukses', 'Buat musim tanam dulu sebelum mencatat biaya.');
+        return redirect()->route('musim-tanam.create')->with('info', 'Mulai musim tanam dulu sebelum mencatat biaya.');
     }
 
     private function modeAwal(string $kategori): string

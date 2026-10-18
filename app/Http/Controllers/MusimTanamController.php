@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
+
 class MusimTanamController extends Controller
 {
     public function index(Request $request): View
@@ -27,7 +28,7 @@ class MusimTanamController extends Controller
         $daftarLahan = $request->user()->lahan()->orderBy('nama_lahan')->get();
 
         if ($daftarLahan->isEmpty()) {
-            return redirect()->route('lahan.create')->with('sukses', 'Tambahkan lahan dulu sebelum membuat musim tanam.');
+            return redirect()->route('lahan.create')->with('info', 'Tambahkan lahan dulu sebelum memulai musim tanam.');
         }
 
         $lahanInfo = $daftarLahan->mapWithKeys(fn ($l) => [$l->id => ['status' => $l->status, 'sewa' => $l->biaya_sewa]]);
