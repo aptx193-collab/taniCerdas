@@ -11,7 +11,6 @@
     $mid = $musim ? ['musim' => $musim->id] : [];
 
     $tahap = ! $jumlahLahan ? 'lahan' : (! $jumlahMusim ? 'musim' : ($berjalan ? 'siap' : 'selesai'));
-    $catat = $tahap === 'siap' || ($tahap === 'selesai' && $adaBerjalan);
 
     if ($sudahPanen) {
         $untung = $r['untung_bersih'];
@@ -24,16 +23,14 @@
         $dasar = ['label' => $berjalan ? 'Biaya musim ini sejauh ini' : $musim?->nama . ' sudah selesai', 'judul' => $rp($totalBiaya), 'teks' => 'Untung bersih terhitung setelah panen dicatat.'];
     }
 
+    // Tombol kuning: ikut musim yang sedang tampil.
     $hero = match (true) {
         $tahap === 'lahan' => ['label' => 'Langkah pertama', 'judul' => 'Belum ada lahan', 'teks' => 'Tambahkan lahan dan pilih statusnya: milik sendiri, sewa, atau bagi hasil.', 'cta' => 'Tambah lahan', 'url' => route('lahan.create')],
         $tahap === 'musim' => ['label' => 'Langkah berikutnya', 'judul' => 'Belum ada musim tanam', 'teks' => 'Mulai musim tanam agar biaya dan panen punya tempat.', 'cta' => 'Mulai musim tanam', 'url' => route('musim-tanam.create')],
-        $tahap === 'selesai' && $adaBerjalan => $dasar + ['cta' => '+ Catat biaya', 'url' => route('catat.index')],
+        $tahap === 'selesai' && $adaBerjalan => ['teks' => 'Ini musim yang sudah selesai. Catat biaya akan masuk ke musim yang sedang berjalan.', 'cta' => '+ Catat biaya', 'url' => route('catat.index')] + $dasar,
         $tahap === 'selesai' => $dasar + ['cta' => 'Mulai musim baru', 'url' => route('musim-tanam.create')],
-        default => $dasar + ['cta' => '+ Catat biaya', 'url' => route('catat.index')],
+        default => $dasar + ['cta' => '+ Catat biaya', 'url' => route('catat.index', $mid)],
     };
-    if ($tahap === 'selesai' && $adaBerjalan) {
-        $hero['teks'] = 'Ini musim yang sudah selesai. Catat biaya akan masuk ke musim yang sedang berjalan.';
-    }
 
     $langkah = [
         ['Tambah lahan', 'Catat lahan dan statusnya: milik sendiri, sewa, atau bagi hasil.', $jumlahLahan > 0],
@@ -54,7 +51,7 @@
                     class="rounded-full border-garis bg-white px-4 py-2 text-sm font-semibold text-muted focus:border-tua focus:ring-tua">
                 @foreach ($musimList as $m)
                     <option value="{{ route('dashboard', ['musim' => $m->id]) }}" @selected($m->id === $musim->id)>
-                        {{ $m->lahan->nama_lahan }}, {{ $m->nama }} {{ $m->tanggal_tanam->format('Y') }} ({{ $m->status === 'berjalan' ? 'berjalan' : 'selesai' }})
+                        {{ $m->label }} ({{ $m->status === 'berjalan' ? 'berjalan' : 'selesai' }})
                     </option>
                 @endforeach
             </select>
@@ -70,9 +67,8 @@
             <p class="text-sm font-semibold text-white/70">{{ $hero['label'] }}</p>
             <p class="mt-2 font-display text-6xl leading-none lg:text-7xl">{{ $hero['judul'] }}</p>
             <p class="mt-4 max-w-md text-white/70">{{ $hero['teks'] }}</p>
-            <div class="mt-7 flex flex-wrap items-center gap-5">
+            <div class="mt-7">
                 <a href="{{ $hero['url'] }}" class="inline-flex items-center gap-2 rounded-full bg-padi px-6 py-3 font-bold text-tua hover:brightness-105">{{ $hero['cta'] }}</a>
-                
             </div>
         </div>
     </section>

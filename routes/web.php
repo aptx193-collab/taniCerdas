@@ -27,6 +27,8 @@ Route::middleware('auth')->group(function () {
     Route::resource('biaya', BiayaPerawatanController::class)->except('show');
     Route::resource('panen', PanenController::class)->except('show');
     Route::get('catat', [CatatanAiController::class, 'index'])->name('catat.index');
+    Route::post('catat/proses', [CatatanAiController::class, 'proses'])->middleware('throttle:10,1')->name('catat.proses');
+    Route::post('catat/simpan', [CatatanAiController::class, 'simpan'])->name('catat.simpan');
 
 });
 

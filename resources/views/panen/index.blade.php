@@ -9,13 +9,13 @@
     <div class="mt-3 flex flex-wrap items-end justify-between gap-4">
         <div>
             <h1 class="font-display text-5xl leading-none text-tua">Panen</h1>
-            <p class="mt-2 text-muted">{{ $musim->lahan->nama_lahan }}, {{ $musim->nama }} {{ $musim->tanggal_tanam->format('Y') }}</p>
+            <p class="mt-2 text-muted">{{ $musim->label }}</p>
         </div>
         <select onchange="location = this.value" aria-label="Pilih musim tanam"
                 class="rounded-xl border-garis bg-white px-4 py-2 text-sm font-semibold focus:border-tua focus:ring-tua">
             @foreach ($musimList as $m)
                 <option value="{{ route('panen.index', ['musim' => $m->id]) }}" @selected($m->id === $musim->id)>
-                    {{ $m->lahan->nama_lahan }}, {{ $m->nama }} {{ $m->tanggal_tanam->format('Y') }}
+                    {{ $m->label }}
                 </option>
             @endforeach
         </select>

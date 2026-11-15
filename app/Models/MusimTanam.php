@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 
 class MusimTanam extends Model
 {
@@ -68,5 +69,16 @@ class MusimTanam extends Model
     public function panen(): HasMany
     {
         return $this->hasMany(Panen::class);
+    }
+    /** Contoh: "MT 1 · 2026" */
+    protected function namaTahun(): Attribute
+    {
+        return Attribute::get(fn () => $this->nama.' · '.$this->tanggal_tanam->format('Y'));
+    }
+
+    /** Contoh: "Sawah Kulon, MT 1 · 2026". Pastikan relasi lahan sudah dimuat. */
+    protected function label(): Attribute
+    {
+        return Attribute::get(fn () => $this->lahan->nama_lahan.', '.$this->nama_tahun);
     }
 }

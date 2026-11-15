@@ -7,7 +7,18 @@
     <a href="{{ route('biaya.index', ['musim' => $musim->id]) }}" class="text-sm font-semibold text-muted hover:text-tua">← Kembali ke Biaya</a>
 
     <h1 class="mt-3 font-display text-5xl leading-none text-tua">Pilih jenis biaya</h1>
-    <p class="mt-2 text-muted">{{ $musim->lahan->nama_lahan }}, {{ $musim->nama }}. Pilih jenis yang mau dicatat.</p>
+    <p class="mt-2 text-muted">
+        Untuk: <strong class="text-tua">{{ $musim->label }}</strong>
+        @if ($jumlahBerjalan > 1)
+            · <a href="{{ route('catat.index', ['pilih' => 1]) }}" class="font-bold text-daun hover:text-tua">Ganti</a>
+        @endif
+    </p>
+    <a href="{{ route('catat.index', ['musim' => $musim->id]) }}" class="mt-2 inline-block text-sm font-bold text-daun hover:text-tua">Lebih suka mengetik? Catat dengan kalimat →</a>
+    @if ($musim->status === 'selesai')
+        <div role="status" class="mt-6 rounded-xl border border-padi bg-white px-4 py-3 text-sm font-semibold text-tua">
+            {{ $musim->nama_tahun }} sudah selesai. Biaya yang dicatat di sini akan masuk ke musim itu.
+        </div>
+    @endif
 
     @if (session('sukses'))
         <div role="status" class="mt-6 rounded-xl bg-lembut px-4 py-3 text-sm font-semibold text-tua">{{ session('sukses') }}</div>

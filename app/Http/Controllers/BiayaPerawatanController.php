@@ -47,7 +47,14 @@ class BiayaPerawatanController extends Controller
     {
         $musim = $this->musimDipilih($request);
 
-        return $musim ? view('biaya.pilih', compact('musim')) : $this->belumAdaMusim();
+        if (! $musim) {
+            return $this->belumAdaMusim();
+        }
+
+        return view('biaya.pilih', [
+            'musim' => $musim,
+            'jumlahBerjalan' => MusimTanam::milik($request->user()->id)->where('status', 'berjalan')->count(),
+        ]);
     }
 
     public function create(Request $request): View|RedirectResponse

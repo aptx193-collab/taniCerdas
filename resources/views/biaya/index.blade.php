@@ -10,13 +10,13 @@
     <div class="mt-3 flex flex-wrap items-end justify-between gap-4">
         <div>
             <h1 class="font-display text-5xl leading-none text-tua">Biaya perawatan</h1>
-            <p class="mt-2 text-muted">{{ $musim->lahan->nama_lahan }}, {{ $musim->nama }} {{ $musim->tanggal_tanam->format('Y') }}</p>
+            <p class="mt-2 text-muted">{{ $musim->label }}</p>
         </div>
         <select onchange="location = this.value" aria-label="Pilih musim tanam"
                 class="rounded-xl border-garis bg-white px-4 py-2 text-sm font-semibold focus:border-tua focus:ring-tua">
             @foreach ($musimList as $m)
                 <option value="{{ route('biaya.index', ['musim' => $m->id]) }}" @selected($m->id === $musim->id)>
-                    {{ $m->lahan->nama_lahan }}, {{ $m->nama }} {{ $m->tanggal_tanam->format('Y') }}
+                    {{ $m->label }}
                 </option>
             @endforeach
         </select>
@@ -87,6 +87,6 @@
 
     <div class="mt-8 flex flex-wrap gap-3">
         <a href="{{ route('biaya.pilih', ['musim' => $musim->id]) }}" class="rounded-full bg-tua px-6 py-3 font-bold text-white hover:bg-daun">+ Isi manual</a>
-        <span class="rounded-full border border-garis px-6 py-3 font-bold text-muted">Catat dengan kalimat (segera)</span>
+        <a href="{{ route('catat.index', ['musim' => $musim->id]) }}" class="rounded-full bg-padi px-6 py-3 font-bold text-tua hover:brightness-105">Catat dengan kalimat</a>
     </div>
 </x-app-layout>
