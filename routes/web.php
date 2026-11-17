@@ -23,6 +23,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('musim-tanam', MusimTanamController::class)
     ->parameters(['musim-tanam' => 'musim'])
     ->except('show');
+    Route::post('musim-tanam/{musim}/selesai', [MusimTanamController::class, 'selesai'])->name('musim-tanam.selesai');
     Route::get('biaya/pilih', [BiayaPerawatanController::class, 'pilih'])->name('biaya.pilih');
     Route::resource('biaya', BiayaPerawatanController::class)->except('show');
     Route::resource('panen', PanenController::class)->except('show');

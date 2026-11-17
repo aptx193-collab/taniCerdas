@@ -14,7 +14,7 @@ class LahanController extends Controller
 {
     public function index(Request $request): View
     {
-        $daftar = $request->user()->lahan()->orderBy('nama_lahan')->get();
+        $daftar = $request->user()->lahan()->withCount('musim')->orderBy('nama_lahan')->get();
 
         return view('lahan.index', compact('daftar'));
     }

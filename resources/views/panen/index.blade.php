@@ -42,6 +42,16 @@
         </div>
     </section>
 
+    @if ($musim->status === 'berjalan' && $daftar->isNotEmpty())
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-padi bg-white p-4">
+        <p class="max-w-md text-sm text-tua">Panen sudah selesai? Tandai musim ini selesai supaya kamu bisa memulai musim berikutnya di lahan ini.</p>
+        <form method="POST" action="{{ route('musim-tanam.selesai', $musim) }}" onsubmit="return confirm(@js('Tandai '.$musim->label.' selesai?'))">
+            @csrf
+            <button type="submit" class="rounded-full bg-tua px-5 py-2 text-sm font-bold text-white hover:bg-daun">Selesaikan musim</button>
+        </form>
+    </div>
+    @endif
+
     @if ($daftar->isEmpty())
         <div class="mt-8 rounded-xl border border-padi bg-white px-4 py-3 text-sm text-tua">
             Panen boleh dicatat bertahap. Tiap catatan punya tanggal sendiri, dan semuanya dijumlahkan.

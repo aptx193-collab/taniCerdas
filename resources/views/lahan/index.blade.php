@@ -37,7 +37,12 @@
                 </div>
                 <span class="rounded-full px-3 py-1 text-xs font-bold {{ $warna[$lahan->status] }}">{{ $label[$lahan->status] }}</span>
                 <a href="{{ route('lahan.edit', $lahan) }}" class="text-sm font-bold text-daun hover:text-tua">Ubah</a>
-                <form method="POST" action="{{ route('lahan.destroy', $lahan) }}" onsubmit="return confirm('Hapus lahan ini?')">
+                @php
+                $konfirmasi = $lahan->musim_count > 0
+                    ? "Hapus {$lahan->nama_lahan}? {$lahan->musim_count} musim tanam di lahan ini beserta semua biaya dan panennya IKUT TERHAPUS dan tidak bisa dikembalikan."
+                    : "Hapus {$lahan->nama_lahan}?";
+                @endphp
+                <form method="POST" action="{{ route('lahan.destroy', $lahan) }}" onsubmit="return confirm(@js($konfirmasi))">
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="text-sm font-bold text-cabai hover:underline">Hapus</button>
