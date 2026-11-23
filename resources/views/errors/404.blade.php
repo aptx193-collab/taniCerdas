@@ -1,0 +1,1 @@
+<x-galat kode="404" judul="Halaman tidak ditemukan">Alamat yang kamu buka tidak ada atau sudah dipindahkan.</x-galat>

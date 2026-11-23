@@ -1,0 +1,1 @@
+<x-galat kode="503" judul="Sedang dalam perawatan">Aplikasi sedang diperbarui. Silakan kembali sebentar lagi.</x-galat>

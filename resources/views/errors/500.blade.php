@@ -1,0 +1,1 @@
+<x-galat kode="500" judul="Terjadi kesalahan">Ada masalah di sisi aplikasi. Coba lagi sebentar lagi.</x-galat>

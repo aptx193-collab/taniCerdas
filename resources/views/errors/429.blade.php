@@ -1,0 +1,1 @@
+<x-galat kode="429" judul="Terlalu banyak permintaan">Tunggu sebentar, lalu coba lagi.</x-galat>

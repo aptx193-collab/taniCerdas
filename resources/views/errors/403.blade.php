@@ -1,0 +1,1 @@
+<x-galat kode="403" judul="Akses ditolak">Kamu tidak punya izin membuka halaman ini. Biasanya karena datanya milik pengguna lain.</x-galat>
