@@ -42,6 +42,10 @@ class ProfileController extends Controller
      */
     public function destroy(Request $request): RedirectResponse
     {
+        if ($request->user()->adalahAdmin()) {
+        return redirect()->route('profile.edit')->with('info', 'Akun admin tidak dapat dihapus lewat halaman ini.');
+        }
+        
         $request->validateWithBag('userDeletion', [
             'password' => ['required', 'current_password'],
         ]);

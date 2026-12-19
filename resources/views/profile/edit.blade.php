@@ -3,6 +3,9 @@
 <x-app-layout>
     <h1 class="font-display text-5xl leading-none text-tua">Akun</h1>
     <p class="mt-2 text-muted">Atur data diri dan keamanan akunmu.</p>
+    <p class="mt-3 inline-block rounded-full px-3 py-1 text-xs font-bold {{ $user->adalahAdmin() ? 'bg-tua text-white' : 'bg-lembut text-tua' }}">
+        Peran: {{ $user->adalahAdmin() ? 'Admin' : 'Petani' }}
+    </p>
 
     <div class="mt-10 max-w-xl space-y-14">
 
@@ -64,22 +67,27 @@
             </form>
         </section>
 
-        <section class="border-t border-garis pt-10" x-data="{ buka: {{ $errors->userDeletion->isNotEmpty() ? 'true' : 'false' }} }">
+        @unless ($user->adalahAdmin())
+            <section class="border-t border-garis pt-10" x-data="{ buka: {{ $errors->userDeletion->isNotEmpty() ? 'true' : 'false' }} }">
             <h2 class="font-display text-3xl text-cabai">Hapus akun</h2>
             <p class="mt-2 text-muted">Semua lahan, musim tanam, biaya, dan panenmu ikut terhapus permanen dan tidak bisa dikembalikan.</p>
+
             <button type="button" @click="buka = !buka" class="mt-4 text-sm font-bold text-cabai hover:underline" x-text="buka ? 'Batal' : 'Hapus akun saya'"></button>
 
             <form x-show="buka" x-transition method="POST" action="{{ route('profile.destroy') }}" novalidate class="mt-4 space-y-4 rounded-2xl border border-cabai bg-white p-5"
-                  onsubmit="return confirm('Hapus akun beserta semua datanya? Ini tidak bisa dikembalikan.')">
+                onsubmit="return confirm('Hapus akun beserta semua datanya? Ini tidak bisa dikembalikan.')">
                 @csrf
                 @method('DELETE')
+
                 <div>
                     <x-input-label for="hapus_password" value="Masukkan kata sandi untuk melanjutkan" />
                     <x-text-input id="hapus_password" name="password" type="password" />
                     <x-input-error :messages="$errors->userDeletion->get('password')" />
                 </div>
+
                 <x-danger-button>Hapus akun permanen</x-danger-button>
             </form>
         </section>
+    @endunless
     </div>
 </x-app-layout>

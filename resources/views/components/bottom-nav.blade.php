@@ -1,9 +1,12 @@
-@php $menu = config('menu.utama'); @endphp
+@php
+    $admin = auth()->user()->adalahAdmin();
+    $menu = config($admin ? 'menu.admin' : 'menu.utama');
+@endphp
 
 <nav class="fixed inset-x-0 bottom-0 z-40 border-t border-garis bg-kertas/95 backdrop-blur lg:hidden print:hidden" aria-label="Menu utama">
-    <div class="mx-auto grid max-w-lg grid-cols-5 items-end px-2 pb-2 pt-1">
+    <div class="mx-auto grid max-w-lg {{ $admin ? 'grid-cols-4' : 'grid-cols-5' }} items-end px-2 pb-2 pt-1">
         @foreach ($menu as $item)
-            @if ($loop->index === 2)
+            @if (! $admin && $loop->index === 2)
                 <div class="flex justify-center">
                     <a href="{{ route('catat.index') }}" aria-label="Catat biaya"
                        class="-mt-7 flex h-14 w-14 items-center justify-center rounded-full bg-padi text-tua ring-4 ring-kertas">

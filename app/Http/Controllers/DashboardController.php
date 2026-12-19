@@ -7,14 +7,18 @@ use App\Models\MusimTanam;
 use App\Services\RingkasanKeuangan;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Illuminate\Http\RedirectResponse;
 
 class DashboardController extends Controller
 {
     use MemilihMusim;
 
-    public function __invoke(Request $request, RingkasanKeuangan $keuangan): View
+   public function __invoke(Request $request, RingkasanKeuangan $keuangan): View|RedirectResponse
     {
         $user = $request->user();
+        if ($user->adalahAdmin()) {
+        return redirect()->route('admin.index');
+        }
         $musim = $this->musimDipilih($request);
 
         return view('dashboard', [

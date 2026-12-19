@@ -1,15 +1,23 @@
 @php
-    $utama = config('menu.utama');
-    $kelola = config('menu.kelola');
+    $admin = auth()->user()->adalahAdmin();
+    $utama = config($admin ? 'menu.admin' : 'menu.utama');
+    $kelola = $admin ? [] : config('menu.kelola');
 @endphp
 
 <aside class="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col bg-tua px-6 py-8 text-white lg:flex print:hidden">
-    <a href="{{ route('dashboard') }}" class="font-display text-3xl leading-none">tani<span class="italic text-padi">Cerdas</span></a>
+    <div>
+        <a href="{{ route('dashboard') }}" class="font-display text-3xl leading-none">tani<span class="italic text-padi">Cerdas</span></a>
+        @if ($admin)
+            <p class="mt-2 inline-block rounded-full bg-padi px-3 py-0.5 text-xs font-bold text-tua">Admin</p>
+        @endif
+    </div>
 
-    <a href="{{ route('catat.index') }}" class="mt-9 flex items-center justify-between rounded-full bg-padi px-5 py-3 font-bold text-tua hover:brightness-105">
-        <span>Catat biaya</span>
-        <x-icon name="plus" class="h-5 w-5" />
-    </a>
+    @unless ($admin)
+        <a href="{{ route('catat.index') }}" class="mt-9 flex items-center justify-between rounded-full bg-padi px-5 py-3 font-bold text-tua hover:brightness-105">
+            <span>Catat biaya</span>
+            <x-icon name="plus" class="h-5 w-5" />
+        </a>
+    @endunless
 
     <nav class="mt-9 flex-1 overflow-y-auto" aria-label="Menu utama">
         @foreach ($utama as $item)
@@ -32,17 +40,19 @@
             @endif
         @endforeach
 
-        <p class="pb-1 pt-7 text-xs font-semibold text-white/60">Usaha tani</p>
-        @foreach ($kelola as $item)
-            @php $aktif = request()->routeIs($item['match']); @endphp
-            <a href="{{ route($item['route']) }}"
-               class="flex items-center justify-between py-2 text-sm font-semibold {{ $aktif ? 'text-white' : 'text-white/60 hover:text-white' }}">
-                {{ $item['label'] }}
-                @if ($aktif)
-                    <span class="h-1.5 w-1.5 rounded-full bg-padi"></span>
-                @endif
-            </a>
-        @endforeach
+        @if ($kelola)
+            <p class="pb-1 pt-7 text-xs font-semibold text-white/60">Usaha tani</p>
+            @foreach ($kelola as $item)
+                @php $aktif = request()->routeIs($item['match']); @endphp
+                <a href="{{ route($item['route']) }}"
+                   class="flex items-center justify-between py-2 text-sm font-semibold {{ $aktif ? 'text-white' : 'text-white/60 hover:text-white' }}">
+                    {{ $item['label'] }}
+                    @if ($aktif)
+                        <span class="h-1.5 w-1.5 rounded-full bg-padi"></span>
+                    @endif
+                </a>
+            @endforeach
+        @endif
     </nav>
 
     <div class="flex items-center gap-3 border-t border-white/15 pt-5">

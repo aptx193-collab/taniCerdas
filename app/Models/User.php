@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
@@ -33,5 +34,21 @@ class User extends Authenticatable
     public function lahan(): HasMany
     {
     return $this->hasMany(Lahan::class);
+    }
+    protected $attributes = ['role' => 'petani'];
+
+    public function adalahAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+
+    public function aiLogs(): HasMany
+    {
+        return $this->hasMany(AiLog::class);
+    }
+
+    public function musim(): HasManyThrough
+    {
+        return $this->hasManyThrough(MusimTanam::class, Lahan::class);
     }
 }

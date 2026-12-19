@@ -14,7 +14,12 @@
 
         <div class="lg:pl-64 print:pl-0">
             <header class="flex items-center justify-between bg-tua px-5 py-4 text-white lg:hidden print:hidden">
-                <a href="{{ route('dashboard') }}" class="font-display text-xl">taniCerdas</a>
+                <div class="flex items-center gap-2">
+                    <a href="{{ route('dashboard') }}" class="font-display text-2xl leading-none">tani<span class="italic text-padi">Cerdas</span></a>
+                    @if (auth()->user()->adalahAdmin())
+                        <span class="rounded-full bg-padi px-2 py-0.5 text-xs font-bold text-tua">Admin</span>
+                    @endif
+                </div>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit" class="rounded-full bg-white/15 px-3 py-1.5 text-sm font-semibold hover:bg-white/25">Keluar</button>
