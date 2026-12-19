@@ -1,6 +1,6 @@
 @php $menu = config('menu.utama'); @endphp
 
-<nav class="fixed inset-x-0 bottom-0 z-40 border-t border-garis bg-kertas/95 backdrop-blur lg:hidden" aria-label="Menu utama">
+<nav class="fixed inset-x-0 bottom-0 z-40 border-t border-garis bg-kertas/95 backdrop-blur lg:hidden print:hidden" aria-label="Menu utama">
     <div class="mx-auto grid max-w-lg grid-cols-5 items-end px-2 pb-2 pt-1">
         @foreach ($menu as $item)
             @if ($loop->index === 2)

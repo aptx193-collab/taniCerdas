@@ -163,7 +163,10 @@
 
         @if ($jumlahMusim)
             <section class="lg:col-span-2">
-                <h2 class="font-display text-3xl text-tua">Ke mana uang keluar</h2>
+                <div class="flex items-end justify-between gap-4">
+                    <h2 class="font-display text-3xl text-tua">Ke mana uang keluar</h2>
+                    <a href="{{ route('laporan.index', $mid) }}" class="text-sm font-bold text-daun hover:text-tua">Laporan →</a>
+                </div>
                 <div class="mt-4 flex h-3 overflow-hidden rounded-full bg-lembut">
                     @if ($totalBiaya > 0)
                         @foreach ($kat as $kode => $meta)

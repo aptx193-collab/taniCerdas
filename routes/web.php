@@ -8,6 +8,7 @@ use App\Http\Controllers\BiayaPerawatanController;
 use App\Http\Controllers\CatatanAiController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PanenController;
+use App\Http\Controllers\LaporanController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -30,6 +31,7 @@ Route::middleware('auth')->group(function () {
     Route::get('catat', [CatatanAiController::class, 'index'])->name('catat.index');
     Route::post('catat/proses', [CatatanAiController::class, 'proses'])->middleware('throttle:10,1')->name('catat.proses');
     Route::post('catat/simpan', [CatatanAiController::class, 'simpan'])->name('catat.simpan');
+    Route::get('laporan', [LaporanController::class, 'index'])->name('laporan.index');
 
 });
 

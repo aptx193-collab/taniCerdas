@@ -12,8 +12,8 @@
     <body class="bg-embun font-sans text-ink antialiased">
         <x-sidebar />
 
-        <div class="lg:pl-64">
-            <header class="flex items-center justify-between bg-tua px-5 py-4 text-white lg:hidden">
+        <div class="lg:pl-64 print:pl-0">
+            <header class="flex items-center justify-between bg-tua px-5 py-4 text-white lg:hidden print:hidden">
                 <a href="{{ route('dashboard') }}" class="font-display text-xl">taniCerdas</a>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf

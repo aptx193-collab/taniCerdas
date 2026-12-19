@@ -18,6 +18,7 @@
               harga: @js(old('harga_per_kg', $panen->harga_per_kg)),
               karung: @js(old('karung', $karungAwal)),
               standar: 100,
+              isiCepat() { for (let n = 0; n < 10; n++) this.karung.push(Number(this.standar) || 100); },
               persen: {{ $persen }},
               get terisi() { return this.karung.filter(v => Number(v) > 0).length; },
               get totalKg() { return this.karung.reduce((a, v) => a + (Number(v) || 0), 0); },
@@ -62,11 +63,11 @@
 
             <div class="mt-3 flex flex-wrap items-center gap-3">
                 <button type="button" @click="karung.push('')" class="rounded-full border border-dashed border-daun px-4 py-2 text-sm font-bold text-tua">+ Tambah karung</button>
-                <button type="button" @click="for (let n = 0; n < 10; n++) karung.push(standar)" class="rounded-full bg-lembut px-4 py-2 text-sm font-bold text-tua">
+                <button type="button" @click="isiCepat()" class="rounded-full bg-lembut px-4 py-2 text-sm font-bold text-tua">
                     Isi cepat: 10 karung
                 </button>
                 <label class="flex items-center gap-2 text-sm text-muted">
-                    @ <input type="number" min="1" x-model="standar" class="w-20 rounded-lg border-garis px-2 py-1 text-sm focus:border-tua focus:ring-tua"> kg
+                     <input type="number" min="1" x-model="standar" class="w-20 rounded-lg border-garis px-2 py-1 text-sm focus:border-tua focus:ring-tua"> kg
                 </label>
             </div>
         </div>

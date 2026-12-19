@@ -5,7 +5,7 @@ return [
     'utama' => [
         ['label' => 'Beranda', 'icon' => 'home',  'route' => 'dashboard',    'match' => 'dashboard'],
         ['label' => 'Panen',   'icon' => 'leaf',  'route' => 'panen.index',  'match' => 'panen.*'],
-        ['label' => 'Laporan', 'icon' => 'chart', 'route' => null,           'match' => 'laporan.*'],
+        ['label' => 'Laporan', 'icon' => 'chart', 'route' => 'laporan.index', 'match' => 'laporan.*'],
         ['label' => 'Akun',    'icon' => 'user',  'route' => 'profile.edit', 'match' => 'profile.*'],
     ],
 
